@@ -1,0 +1,23 @@
+The last reversal with unary lengths, version 1.0
+Copyright 2026 Michael S. Moniz
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+https://orcid.org/0009-0002-7869-5183
+https://doi.org/10.5281/zenodo.25220878
+
+Licensing by file
+
+The Lean (.lean) and Python (.py) sources, including their identical
+copies in the accompanying ZIP, are offered under the Apache License,
+Version 2.0. See LICENSE.
+
+The paper (SAIL_Last_Reversal_v1_0.pdf and proofs/Manuscript.md) and
+the accompanying non-code research materials retain the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International license.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The v1.0 Zenodo deposit retains its original terms. The GitHub release
+provides the additional Apache 2.0 license for the code.
+
+Michael S. Moniz directed the research. The paper on page 14 identifies
+the contributions of ChatGPT, Claude and Neon (Gemini). ChatGPT also
+prepared the repository documentation for this release.
