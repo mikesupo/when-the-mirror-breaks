@@ -1,0 +1,153 @@
+PASS: two complete permutations, interlacing, gaps, one swap; m = 2..100 and 1000.
+PASS: 30,240 distinct one-copy permutations at nine; none stays positive.
+PASS: controls and all 567 bounded signed vectors; only (1, -3, 0, 0, 1) gives +1.
+PASS: independent dynamic program, m = 2..10. The universal claim is proved in Lean.
+PASS. Independent join at the center matches the 32 pairs from the two ends.
+14 (9, 9, 14, 14) (14, 7, 24)
+14 (14, 14, 9, 9) (24, 7, 14)
+19 (9, 14, 9, 19) (19, 7, 24)
+19 (9, 14, 19, 9) (19, 7, 24)
+19 (9, 19, 9, 14) (24, 7, 19)
+19 (9, 19, 14, 9) (24, 7, 19)
+19 (14, 9, 9, 19) (19, 7, 24)
+19 (14, 9, 19, 9) (19, 7, 24)
+19 (19, 9, 9, 14) (24, 7, 19)
+19 (19, 9, 14, 9) (24, 7, 19)
+PASS. All 32 pairs differ from a mirror at four positions. Checked m = 2,3,4,100.
+PASS Section 3 m = 2 ordered = 32 up to reversal = 16 (mismatches,swaps) {(2, 1): 8, (3, 2): 8, (4, 3): 16}
+PASS Section 3 m = 3 ordered = 32 up to reversal = 16 (mismatches,swaps) {(2, 1): 8, (3, 2): 8, (4, 3): 16}
+PASS Section 3 m = 4 ordered = 32 up to reversal = 16 (mismatches,swaps) {(2, 1): 8, (3, 2): 8, (4, 3): 16}
+PASS Theorem 2 m = 2 ordered = 32 up to reversal = 16 (mismatches,swaps) {(4, 2): 16, (4, 3): 16}
+  9,5,4,3,11,13,1,1,1,1,1,8,11,3,4,5,19
+  9,5,4,3,11,13,1,1,1,1,1,8,11,3,4,15,9
+  9,5,4,3,11,13,1,1,1,1,1,8,16,3,4,5,14
+  9,5,4,3,11,13,1,1,1,1,1,8,16,3,4,10,9
+  9,5,4,3,11,13,1,1,1,1,1,13,6,3,4,5,19
+  9,5,4,3,11,13,1,1,1,1,1,13,6,3,4,15,9
+  9,5,4,3,11,13,1,1,1,1,1,18,6,3,4,5,14
+  9,5,4,3,11,13,1,1,1,1,1,18,6,3,4,10,9
+  9,10,4,3,6,18,1,1,1,1,1,8,6,3,4,10,14
+  9,10,4,3,16,8,1,1,1,1,1,8,6,3,4,10,14
+  9,15,4,3,6,13,1,1,1,1,1,8,6,3,4,10,14
+  9,15,4,3,11,8,1,1,1,1,1,8,6,3,4,10,14
+  14,5,4,3,6,18,1,1,1,1,1,8,6,3,4,10,14
+  14,5,4,3,16,8,1,1,1,1,1,8,6,3,4,10,14
+  14,10,4,3,6,8,1,1,1,1,1,8,11,3,4,5,19
+  14,10,4,3,6,8,1,1,1,1,1,13,6,3,4,5,19
+PASS Theorem 2 m = 3 ordered = 32 up to reversal = 16 (mismatches,swaps) {(4, 2): 16, (4, 3): 16}
+PASS Theorem 2 m = 4 ordered = 32 up to reversal = 16 (mismatches,swaps) {(4, 2): 16, (4, 3): 16}
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+PASS: Interlacing
+PASS: CommonMiddle
+PASS: NearTie
+PASS: MirrorBound
+PASS: OneCopy
+PASS: NoMirror
+PASS: MirrorNine
+PASS: SevenLonger
+PASS: TwentyFour
+PASS: MinimumCount
+def Nine.Mirror : List Int → Prop :=
+fun L => ∃ P Q Z, (P ++ Q ++ Z).Perm L ∧ PrefixArithmetic.validPrefix 0 P Q ∧ ∀ (z : Int), z ∈ Z → Q.sum - P.sum < z
+def PrefixArithmetic.attainable : List Int → Prop :=
+fun L => ∃ A B, A.Perm L ∧ B.Perm L ∧ PrefixArithmetic.interlaces A B
+def PrefixArithmetic.validPrefix : Int → List Int → List Int → Prop :=
+fun g x x_1 =>
+  List.brecOn (motive := fun x => Int → List Int → Prop) x
+    (fun x f g x_2 =>
+      (match (motive := (x : List Int) → List Int → List.below (motive := fun x => Int → List Int → Prop) x → Prop) x,
+          x_2 with
+        | [], [] => fun x => 0 < g
+        | p :: ps, q :: qs => fun x => g < p ∧ 0 < g + q - p ∧ x.1 (g + q - p) qs
+        | x, x_3 => fun x => False)
+        f)
+    g x_1
+def Nine.One : List Int → Prop :=
+fun L => ∃ W, W.Perm L ∧ Nine.Walk 0 W
+def Nine.Walk : Int → List Int → Prop :=
+fun r x =>
+  List.brecOn (motive := fun x => Int → Prop) x
+    (fun x f r =>
+      (match (motive := (x : List Int) → List.below (motive := fun x => Int → Prop) x → Prop) x with
+        | [] => fun x => 0 < r
+        | x :: xs => fun x_1 => r < x ∧ x_1.1 (x - r))
+        f)
+    r
+def Nine.walls : Nat → List Int :=
+fun n => Nine.core ++ List.replicate (n + 2) 2
+def Nine.core : List Int :=
+[12, 14, 14, 14, 19, 24, 29]
+Nine.iffEight {L : List Int} (hp : ∀ (x : Int), x ∈ L → 0 < x) (h2 : 2 ≤ L.length) (hk : L.length ≤ 8) :
+  PrefixArithmetic.attainable L ↔ Nine.Mirror L
+Nine.oneIff {L : List Int} (h2 : 2 ≤ L.length) : Nine.One L ↔ Nine.Mirror L
+Nine.noOne (n : Nat) : ¬Nine.One (Nine.walls n)
+Nine.exactBoundary (k : Nat) (hk : 2 ≤ k) :
+  (∃ L, L.length = k ∧ (∀ (x : Int), x ∈ L → 0 < x) ∧ PrefixArithmetic.attainable L ∧ ¬Nine.Mirror L) ↔ 9 ≤ k
+Nine.sevenLonger {L : List Int} {d : Int} (hp : ∀ (x : Int), x ∈ L → 0 < x) (hm : ∀ (x : Int), x ∈ L → d ≤ x)
+  (m : 2 ≤ List.count d L) (h : PrefixArithmetic.attainable L) (no : ¬Nine.Mirror L) : List.count d L + 7 ≤ L.length
+Nine.sharpForEveryMultiplicity (m : Nat) (hm : 2 ≤ m) :
+  ∃ L,
+    List.count 2 L = m ∧
+      L.length = m + 7 ∧ (∀ (x : Int), x ∈ L → 2 ≤ x ∧ x ≤ 29) ∧ PrefixArithmetic.attainable L ∧ ¬Nine.Mirror L
+'Nine.toInterlacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.mirrorOf' does not depend on any axioms
+'Nine.pair_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.two_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.twoPair_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.small_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.vp_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.fromPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cancelOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.revsum' depends on axioms: [propext, Quot.sound]
+'Nine.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.amin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.bmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.oneInFour' depends on axioms: [propext, Quot.sound]
+'Nine.centerFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.throughEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.iffEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.finishZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.joinHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.toOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.splitWalk' depends on axioms: [propext, Quot.sound]
+'Nine.oneIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.safeCore' does not depend on any axioms
+'Nine.eraseLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.neverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.countSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.noOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.noMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.laneBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.middle' depends on axioms: [propext]
+'Nine.shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cap' depends on axioms: [propext, Quot.sound]
+'Nine.front' depends on axioms: [propext, Quot.sound]
+'Nine.sevenLonger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.sharpForEveryMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Nine.core24 : List Int :=
+[7, 9, 9, 14, 14, 19, 24]
+def Nine.walls24 : Nat → List Int :=
+fun n => Nine.core24 ++ List.replicate (n + 2) 2
+Nine.family24 (n : Nat) :
+  (Nine.walls24 n).length = 9 + n ∧
+    (∀ (x : Int), x ∈ Nine.walls24 n → 2 ≤ x ∧ x ≤ 24) ∧
+      PrefixArithmetic.attainable (Nine.walls24 n) ∧ ¬Nine.Mirror (Nine.walls24 n)
+'Nine.safe24' does not depend on any axioms
+'Nine.countSmall24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.noOne24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.noMirror24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.middle24' depends on axioms: [propext]
+'Nine.shuffle24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.works24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.family24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.necessaryBounds {L : List Int} {d : Int} (h2 : 2 ≤ L.length) (hp : ∀ (x : Int), x ∈ L → 0 < x) (hd : d ∈ L)
+  (hm : ∀ (x : Int), x ∈ L → d ≤ x) (hit : PrefixArithmetic.attainable L) (no : ¬Nine.Mirror L) :
+  2 ≤ List.count d L ∧ List.count d L + 7 ≤ L.length
+'Nine.necessaryBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all ten modules and 50 new theorem audits. No extra axioms.

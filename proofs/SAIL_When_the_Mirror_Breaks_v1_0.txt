@@ -1,0 +1,155 @@
+S.A.I.L.   /   Preprint v1.0   /   Not peer reviewed
+https://doi.org/10.5281/zenodo.25314572  ·  https://orcid.org/0009-0002-7869-5183
+© 2026 Michael S. Moniz  ·  CC BY-NC-SA 4.0  ·  Code Apache 2.0
+
+# When the Mirror Breaks
+@ Michael S. Moniz
+@ Solo Artificial Intelligence Laboratory (S.A.I.L.)   /   16 December 2026
+When can two permutations of the same list interlace strictly, yet no successful pair be exact reversals? The first example in [1, p. 6] used ten entries. We prove that nine suffice and eight cannot. Even one swap can then be insufficient.
+! Theorem 1. Let L have k ≥ 2 positive real lengths, with minimum d occurring m times. If L interlaces but admits no mirror, then m ≥ 2 and k ≥ m + 7. For every m ≥ 2 equality is attained using only the values 2, 12, 14, 19, 24 and 29. A second family in §4 lowers the largest entry to 24.
+## 1   Two rows and one mirror
+Call the entries walls. Let a and b be permutations of L with prefix sums Aⱼ and Bⱼ. They interlace when Aⱼ < Bⱼ < Aⱼ₊₁ for each 1 ≤ j < k. They tie at the end. A perfect mirror means b is the reverse of a. Here is a successful pair with its second row turned around for comparison.
+| a | 14 | 19 | 14 | 14 | 2 | 2 | 24 | 12 | 29
+| reverse b | 14 | 24 | 14 | 14 | 2 | 2 | 19 | 12 | 29
+~ Only 19 and 24 trade places. Section 3 rules out every perfect mirror for this list.
+Start at r = 0. Playing x replaces r by x − r. Read a and b alternately, starting with a. After aⱼ the result is Aⱼ − Bⱼ₋₁. After bⱼ it is Bⱼ − Aⱼ. Thus interlacing is exactly positivity until the final zero. A mirror makes the doubled word a palindrome.
+**One-copy test.** A mirror exists exactly when some permutation of L stays strictly positive through its last entry. The first half of a mirrored word reads a₁, aₖ, a₂, aₖ₋₁, …, one full copy. Conversely, play any successful single copy and then its reverse. Each step undoes itself, so the results retrace their path to zero. Each reflected pair occupies opposite parities, giving one copy to each row.
+**The earlier definition.** In [1, p. 6] the rows are (P, Z, reverse Q) and (Q, Z, reverse P). The equal-length heads P and Q use disjoint occurrences. Their alternating prefix stays positive and ends with a gap g below each unused entry. Finish one copy by playing the unused walls in increasing order. Each result is positive and smaller than the last wall played. Conversely, use successive pairs from a successful single copy as the two heads. An unpaired last entry exceeds the preceding gap. Thus both definitions give the same existence test for k ≥ 2.
+**Two different thresholds.** At eight, a doubled list can first admit a positive order ending at zero but no interlacing [2]. At nine, an interlacing can first exist without a mirror. Both thresholds count entries before doubling.
+
+----
+
+## 1.1   The same problem on a path
+**From degrees to edges.** Place the alternating word w = (a₁, b₁, …, aₖ, bₖ) on the 2k vertices of a path, in order. Give edge i the residual rᵢ. With both endpoint residuals zero, the weighted degree at vertex i is
+= wᵢ = rᵢ₋₁ + rᵢ.
+The recurrence forces every weight. Conversely, read the weighted degrees of a positively weighted path whose odd and even vertices each have degree multiset L. They recover the two rows. The prefix identities on the preceding page give strict interlacing. This is a bijection for ordered value pairs, with the first endpoint fixed. A zero interior weight would split the path.
+### The first example on eighteen vertices
+% Degrees | 14 29 19 12 14 19 14 2 2 2 2 14 24 14 12 24 29 14
+% Weights | 14 15 4 8 6 13 1 1 1 1 1 13 11 3 9 15 14
+~ Teal vertices give a and blue vertices give b in playing order. Each edge label is the residual after the vertex on its left. At the second vertex, for example, 14 + 15 = 29.
+**Reflection.** Reversing the path exchanges the two color classes. It sends (a, b) to (reverse b, reverse a). A mirror fixes this operation exactly when the degree word is a palindrome, equivalently when the edge weights are palindromic by uniqueness. Keeping the colors distinguishes the two ends. Forgetting them identifies a weighting with its reverse.
+### Related work
+For positive integers the weights count parallel edges. Bar-Noy, Böhnlein, Peleg and Rawitz [3, §5.1] use this residual construction for a sound permutation. For paths without prescribed sides, their reduction from PARTITION with binary input gives NP-hardness [3, Lemma 24, Theorem 26 and Corollary 27]. Rempe [4] asked the unary question and He [5] proved strong NP-completeness. For sequences in which every degree occurs an even number of times, [6] studies equal partitions, including simple graphs and multigraphs of edge multiplicity at most two. Here we require both sides to have degrees L and the support to be a path.
+In the terminology of Pakovich and Zvonkin [7], the integer case asks for a weighted bicolored chain with passport (L, L). Their Theorem 3.1 decides whether any weighted tree with a given passport exists. Since trees may branch, the criterion alone cannot decide whether a chain exists. For L = (1, 1, 3), a tree with two adjacent centers and two leaves at each center works. A positive integral path has room for only two degree-one vertices.
+**Matrices.** In the transportation polytope with margins (L, L), order rows by a and columns by b. Place successive weights at (1,1), (2,1), (2,2), …, (k,k), with zeros elsewhere. This is the northwest corner rule, filling each cell until its row or column sum is met. The support is a Hamiltonian path, so the matrix is a vertex by Klee and Witzgall [8] (see [9, Lemma 2.9]). Conversely, traversing any such support from its row endpoint recovers the two orders. The last page gives a symmetric matrix form [10, 11].
+
+----
+
+## 2   Why seven longer walls are necessary
+Suppose an interlacing exists and no mirror does. If d occurs once, start one copy with d and then play the remaining walls in increasing order. Every step stays positive. Hence m ≥ 2.
+**A short way to force a mirror.** Suppose two disjoint groups of the same size, one or two entries each, have sums differing by g with 0 < g < d. For singletons play the smaller one first. For pairs write the smaller-sum pair as p ≤ p′ and the larger-sum pair as q ≥ q′. Then q > p. Play p, q, p′, q′. The results are p, q − p, q′ − g, g. They are positive. In either case the unused walls can follow in increasing order. Such groups are therefore impossible [2, §3].
+**A gap near either end.** Put Gⱼ = Bⱼ − Aⱼ at the proper ranks 1 ≤ j < k. If 0 < Gⱼ < d and j ≤ 3, examine the two prefixes. If their combined multiplicities fit in L, play those prefixes alternately and finish in increasing order. Otherwise they share a value. Cancel equal entries across the prefixes until no value occurs on both sides. The gap stays positive, so neither group vanishes. The two groups now fit together and have size one or two, already excluded.
+Reverse and exchange the rows. The new gap at rank k − j is Gⱼ, by equality of the total sums. The same argument excludes gaps below d in the last three proper ranks. Consequently
+= 0 < Gⱼ < d    implies    4 ≤ j ≤ k − 4.
+**Where a shortest wall can sit.** Interlacing gives Gⱼ < aⱼ₊₁ and Gⱼ < bⱼ. For the latter use Bⱼ₋₁ < Aⱼ, including B₀ = 0. A second copy of d in a forces at least one small gap, so k ≥ 8. The only positions available to d are
+= a    1  or  5 through k − 3             b    4 through k − 4  or  k.
+Each row has at most one d in its first four positions and at most one in its last four. With k − 8 positions between these blocks, m ≤ k − 6.
+**The extra wall.** If m = k − 6, both rows must use every available position. Then a₁ = b₄ = d and G₄ < d. The first four entries of each row contain exactly one d. If the two prefixes together fit, we can complete a mirror as before. Otherwise a longer value has combined multiplicity above its supply and must occur on both sides. Cancel the shared d and one copy of that value on each side. Further cancellation if needed leaves disjoint groups of size at most two, with gap G₄. This is impossible. Thus m ≤ k − 7, as claimed.
+### The first length still possible
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+| a | d | · | · | · | d | d | · | · | ·
+| b | · | · | · | d | d | · | · | · | d
+~ At nine, the d labels show all positions allowed by the gap bound. At most one gold position and at most one green position can hold d. The two center positions are forced.
+
+----
+
+## 3   Seven longer walls suffice
+Use the seven entries 12, 14, 14, 14, 19, 24, 29 together with m copies of 2, for any m ≥ 2. Write [2]ᵐ for m consecutive copies of 2. Take the following two orders.
+= a     14    19    14    14    [2]ᵐ    24    12    29
+= b     29    12    19    [2]ᵐ    14    14    24    14
+For m = 2 the partial sums and gaps are as follows.
+| A | 14 | 33 | 47 | 61 | 63 | 65 | 89 | 101 | 130
+| B | 29 | 41 | 60 | 62 | 64 | 78 | 92 | 116 | 130
+| Gap | 15 | 8 | 13 | 1 | 1 | 13 | 3 | 15 | 0
+The running totals alternate strictly until the tie. Each additional 2 inserts the same increment in both rows immediately after rank four. The gap goes from 1 to 1, with an intervening positive result of 1. Thus all these lists interlace.
+### Why no single copy can work
+In a positive single copy the result immediately before a 2 that is not first must be 1, since all results are integers. If the first entry is 2, start just after it with result 2. Otherwise start with result 0. In either case there must be a nonempty run of longer walls leading to 1 before the next 2.
+Replace each wall in this run by its value minus 2. The alternating sum ending with a plus on the last term is now 1 or −1. Indeed, the initial result contributed either 0 or ±2, and the shift subtracts 2 for odd run length and 0 for even length. For odd length the initial contribution was nonpositive. Reverse all signs if necessary. The resulting equation is
+= 10u + 12v + 17w + 22x + 27y = 1,
+where |v| ≤ 3 and each other coefficient is −1, 0 or 1. Parity forces exactly one of w and y to be nonzero. Reducing modulo 12 gives the four cases below.
+| (w, y) | u + x | Remaining constraint
+| (1, 0) | 2 | v = −4, impossible
+| (−1, 0) | none | −2(u + x) would equal 6 modulo 12
+| (0, 1) | 1 | (u, x) = (1, 0) gives v = −3, the other choice v = −4
+| (0, −1) | −2 | v = 5, impossible
+Only (u, v, w, x, y) = (1, −3, 0, 0, 1) survives. The run must use 29 and cannot use 19 or 24, which each occur once. The other walls in this run are 12 and 14. Before 29 the result is at most 14, allowing equality at an initial 14. After it the result is at least 15, too large to finish at 1 or play any remaining wall. This proves Theorem 1.
+
+----
+
+## 4   Reducing the equality case to nine walls
+The counting proof also explains the role of repeated minima. Fix any seven walls strictly larger than d. Add m ≥ 2 copies of d. Whether this list interlaces without a mirror is independent of m.
+**Mirrors.** In a successful one-copy order stop just before the second d. The current result belongs to (0, d). That prefix used exactly one minimum, so it works unchanged for every m ≥ 2. Append all unused walls in increasing order. Thus mirror existence is independent of m.
+**From nine upward.** If the nine-wall list interlaces, some proper gap g is less than d. Insert d in both rows immediately after that rank, using the common-middle step of [1, pp. 1, 3]. On the path this replaces one edge of weight g by three of weights g, d − g, g. The next two results are d − g and g, so the insertion preserves the interlacing. Repeat as needed.
+**Back to nine.** Suppose m > 2 and an interlacing has no mirror. As at m = 2, each row has m + 1 allowed positions for d and omits exactly one of them. The combination a₁ = b₄ = d is impossible by the extra-wall argument in §2. Reversing and exchanging the rows also forbids aₖ₋₃ = bₖ = d. These two restrictions consume both omissions. Either a omits 1 and b omits k, or a omits k − 3 and b omits 4. Every position from 5 through k − 4 is therefore d in both rows. Counting both endpoints gives (k − 4) − 5 + 1 = k − 8 = m − 1 positions. Retain one of them and remove the other m − 2 common pairs. Each deletion preserves the remaining inequalities because the entering and exiting gaps agree. Exactly two copies of d remain per row. This proves the reduction.
+### A different obstruction
+The first example was one swap away from a mirror. Claude (Anthropic) found a nine-wall list for which every successful pair differs in four places. The example below shows its two rows in playing order.
+| a | 9 | 9 | 14 | 14 | 2 | 2 | 19 | 7 | 24
+| b | 14 | 7 | 24 | 2 | 2 | 9 | 14 | 9 | 19
+| Gap | 5 | 3 | 13 | 1 | 1 | 8 | 3 | 5 | 0
+! Theorem 2. For any m ≥ 2 take m copies of 2 and the walls 7, 9, 9, 14, 14, 19, 24. There are exactly 32 ordered interlacing pairs of value sequences, or 16 uncolored weighted paths up to reversal. None is reflection symmetric. In every pair a and reverse b disagree in four positions. The minimum number of transpositions over all pairs is two.
+In particular the one-swap question has a negative answer already at the minimum length. Equal values are indistinguishable. We count swaps of any two positions that turn a into reverse b. Intermediate rows need not interlace. The minimum count is classical for permutations [12]. Amir et al. [13] treat strings with repeated values. Section 6 gives a self-contained count.
+
+----
+
+## 5   Why the discrepancy is forced
+**A signed sum.** Play a nonempty run of longer entries with initial result s equal to 0 or 2. Suppose the result at the end is 1. Subtract 2 from each entry as in §3 and take the alternating sum ending with a plus. For an even run the sum is 1 − s. For an odd run it is s − 1. In particular it is ±1.
+Normalize the sign to +1. Let u, v, w, x, y be the signed counts of 7, 9, 14, 19, 24 respectively. In our applications the positive and negative slots each use at most one row’s inventory, so |u|, |x|, |y| ≤ 1 and |v|, |w| ≤ 2. Their sum C is the number of positive slots minus the number of negative slots. After normalization C is 0 for an even run. For an odd run it is +1 from s = 2 and −1 from s = 0. We have
+= 5u + 7v + 12w + 17x + 22y = 1.
+The bounds alone would allow (0, −2, −2, 1, 1), but its coefficient sum is −2. Reducing the equation modulo 5 forces C − u ≡ −2. Since |C − u| ≤ 2, we have C = −1 and u = 1. Substitution gives v + w + x + y = −2 and w + 2x + 3y = 2. For y = −1 the latter requires w ≥ 3. For y = 0 the bounds on w and x force x ≥ 0 and v = x − 4 ≤ −3. For y = 1, w = −1 − 2x and v = x − 2 force x = 0. The unique normalized vector is
+= (1, −2, −1, 0, 1).
+**No mirror.** In a positive single copy, take the run before the first noninitial 2, starting just after an initial 2 if present. It must end at 1. The vector forces a 24 and excludes the sole 19. Only one 14 can occur, since its signed count is odd. Thus the two largest other entries total at most 23. An interior 24 needs its two neighbors to sum to more than 24, by adding the adjacent residual identities. An initial 24 leaves at least 22 and cannot continue or finish at 1. A final 24 following another entry leaves at least 10. All cases fail.
+**Read from each end.** By §4 there are two possible omission patterns. If a begins with 2, then b omits position four and a omits k − 3. The next seven played entries are longer and end at gap 1 just before a₅ = 2. This odd run starts at s = 2. Its shifted sum is +1 and its coefficient sum is +1, impossible. The same reasoning covers m = 2 because the two endpoint exclusions still apply.
+Thus a omits position one and b omits k. The doubled word has seven longer entries at each end separated by 2m copies of 2. Reverse and exchange the rows to read the other end. Both seven-entry runs start at zero and finish at 1. Their unnormalized signed counts are the negative of the displayed vector.
+
+----
+
+## 6   Counting both ends
+At either end write the seven entries as P₁, Q₁, P₂, Q₂, P₃, Q₃, P₄. The signed counts force P to contain 9, 9, 14 and Q to contain 7, 24. Each has one remaining slot, occupied by the same value t. Across the two ends the extra values must be 14 and 19 in some order, since removing the forced entries from each full row leaves exactly one 14 and one 19.
+**A short enumeration.** The first Q entry exceeds the first P entry. The last Q entry is at least the last P entry because it equals that entry minus 1 plus a positive integer. Both outside P entries are at least 9. Thus 7 must be in the middle. For Q = (q, 7, r) take successive partial sums of P, written p₁, p₂, p₃, p₄. The complete test is
+= p₁ < q < p₂ < q + 7 < p₃ < q + 7 + r < p₄.
+The last inequality holds by the total difference of 1. Choosing the first two entries of P and then ordering the remaining two gives this table. Braces allow either order independently.
+| t | Q | All possible P
+| 14 | 14, 7, 24 | 9, 9, 14, 14
+| 14 | 24, 7, 14 | 14, 14, 9, 9
+| 19 | 19, 7, 24 | {9, 14}, {9, 19}
+| 19 | 24, 7, 19 | {9, 19}, {9, 14}
+For instance, q = 19 forces 19 < p₂ < 26, so only 9 + 14 works. Either remaining value takes the third sum above 26. In the other three cases the corresponding first-pair sums are 18, 28 and 28. In each case the displayed orders satisfy the full test.
+**Join the ends.** Let the two choices be (P, Q) and (R, S). Then a = (P, [2]ᵐ, reverse S) and b = (Q, [2]ᵐ, reverse R). Every choice works because each end reaches 1 and all the middle 2s preserve 1. There are 2 × 2 × 8 = 32 distinct ordered pairs.
+A pair fixed by reversal would be a mirror, excluded in §5. Each orbit has size two, giving 16 uncolored paths. The number of disagreements equals the differences between P and R plus those between Q and S. Comparing a t = 14 line with a t = 19 line gives three plus one if the 24s in Q and S align, and two plus two otherwise. In either case one swap cannot suffice.
+**Swap counts.** We apply the standard interchange argument [12, 13]. For each choice at the end with t = 19, exactly one of the two choices at the other end aligns the 24s. Either end can come first. This gives sixteen pairs of each type. When the 24s align, the four changes exchange 9 with 14 and 14 with 19, using different copies of 14. Two swaps suffice. Otherwise the changes form the cycle 9 → 19 → 24 → 14 → 9 or its reverse. Two swaps correcting four positions would have to be disjoint, which cannot produce this cycle. Three swaps suffice by fixing one position at a time. The example in §4 takes three.
+**Two swaps attain the bound.** Use the first line at the left and R = (9, 14, 9, 19), S = (19, 7, 24) at the right. In a, swap positions 2 and 3, then 4 and k. The result is reverse b.
+
+----
+
+## 7   Evidence, scope and next question
+### The smallest maximum over positive integers
+With nine entries, the smallest possible maximum among interlacing lists without mirrors is 24. Up to reordering, only (2, 2, 7, 9, 9, 14, 14, 19, 24) attains it. This statement uses a finite computation. We make no such claim over unrestricted real lengths.
+Theorem 1 forces m = 2. The minimum cannot be 1 because the second minimum in a forces a positive integer gap strictly below it. A longer wall below 2d gives a mirror by §2. Thus for a maximum of 24 only 2 ≤ d ≤ 12 needs checking. Generate the seven longer entries in nondecreasing order. Reject distinct single values or distinct two-term sums closer than d. If two pairs share an occurrence, cancel it and use the singleton argument.
+Claude’s program searches the alternating word with a separate inventory for each row and tests for a mirror using the one-copy criterion. Our independent program first checks whether a run of longer walls, starting at 0 or d, can reach (0, d). This characterizes a mirror by §1. For survivors it tests the two possible endpoint patterns from §4. It exhausts the four-rank prefixes from either end with complementary inventories and the same central gap. Both procedures give the same unique list through 24. With d = 2 and maximum at most 32, the wider search gives twelve lists. The minimum mismatch count is four for ten lists and two for the other two.
+**Comparison.** For each m = 2, 3, 4, pathcheck.py finds 32 ordered pairs per family. One swap suffices for eight pairs in §3 and none in Theorem 2.
+! Open question. For every nine-wall list that interlaces without a mirror, can some interlacing pair a, b be chosen so that a and reverse b differ at most four times? Theorem 2 shows that four would be sharp. Four differing positions need not mean two swaps in a given pair.
+### Formal scope and credit
+Nine.Mirror uses the mirrored heads of [1, p. 6]. For k ≥ 2, Nine.oneIff proves equivalence to the one-copy test. Section 1 links this test to literal row reversal by hand.
+For positive integers, Lean 4.19.0 checks the threshold (Nine.exactBoundary), both m ≥ 2 and k ≥ m + 7 (Nine.necessaryBounds, using Nine.sevenLonger), sharpness for each m ≥ 2 (Nine.sharpForEveryMultiplicity) and interlacing without a mirror for the second family (Nine.family24). The real-length proof of both bounds in §2, the path correspondence, the §4 reduction and the §§5–6 count and swap arguments are by hand. The finite search is separate.
+Michael S. Moniz directed the research. Astra (ChatGPT) developed and formalized the integer bound, wrote the draft and derived the general count in §§5–6. Claude (Anthropic) audited v0.1, v0.2 and the v0.4 text, corrected §4, found the second list and the smallest maximum, answered the one-swap question negatively by enumeration and identified the swap split. Earlier work includes Neon’s common-middle construction and Claude’s near-tie formalization. Separate, bounded searches by Astra and Claude found no earlier statement of the threshold or sharp bound. No historical priority is claimed.
+
+----
+
+## References and a matrix interpretation
+### Folding a mirror
+A mirror also gives a symmetric nonnegative matrix with prescribed row sums, a class studied in [10, 11]. Keep the first k vertices of the path. Put the first k − 1 edge weights in order on the superdiagonal and subdiagonal and the central weight at the last diagonal entry. All other entries vanish. Each row sum is the corresponding degree, including the loop at the last vertex, counted once.
+Conversely, with positive weights in exactly these positions, the row equations recover the first k residuals of a successful single copy. Reflecting across the central edge completes a mirror. The matrix is extreme because a convex decomposition preserves every zero and the row sums force every remaining entry successively from the first row.
+### Sources
+[1] M. S. Moniz. The last reversal with unary lengths. v1.0 (2026). doi.org/10.5281/zenodo.25220878
+[2] M. S. Moniz. The Minimum Separating Length Is Eight. v1.0 (2026), §§1–3. doi.org/10.5281/zenodo.25287820
+[3] A. Bar-Noy, T. Böhnlein, D. Peleg and D. Rawitz. Degree realization by bipartite multigraphs. Discrete Math. Theor. Comput. Sci. 28:2 (2026), article 7, §5.1, pp. 12–15. doi.org/10.46298/dmtcs.15158
+[4] L. Rempe. Complexity of finding a permutation involving alternating sums. MathOverflow, 16 February 2026. mathoverflow.net/questions/508213
+[5] Z. He. Strong NP-completeness of positive-prefix alternating ordering. v1.0 (2026), Theorem 1. doi.org/10.5281/zenodo.25124372
+[6] A. Bar-Noy, T. Böhnlein, D. Peleg and D. Rawitz. On the role of the equal partition in degree realization by a bipartite graph. Theor. Comput. Sci. 1058 (2025), 115574. doi.org/10.1016/j.tcs.2025.115574
+[7] F. Pakovich and A. Zvonkin. Minimum degree of the difference of two polynomials over Q, and weighted plane trees. Selecta Math. 20 (2014), 1003–1065. doi.org/10.1007/s00029-014-0151-0
+[8] V. Klee and C. Witzgall. Facets and vertices of transportation polytopes. Mathematics of the Decision Sciences, Part I. American Mathematical Society, Providence (1968), 257–282. Cited via [9].
+[9] J. A. De Loera and E. D. Kim. Combinatorics and geometry of transportation polytopes: an update. Contemp. Math. 625 (2014), 37–76. doi.org/10.1090/conm/625/12491
+[10] G. Converse and M. Katz. Symmetric matrices with given row sums. J. Combin. Theory Ser. A 18 (1975), 171–176. doi.org/10.1016/0097-3165(75)90005-9
+[11] M. Lewin. On the extreme points of the polytope of symmetric matrices with given row sums. J. Combin. Theory Ser. A 23 (1977), 223–231. doi.org/10.1016/0097-3165(77)90043-7
+[12] A. Cayley. Note on the theory of permutations. Philosophical Magazine 34 (1849), 527–529.
+[13] A. Amir, T. Hartman, O. Kapah, A. Levy and E. Porat. On the cost of interchange rearrangement in strings. SIAM J. Comput. 39 (2009), 1444–1461. doi.org/10.1137/080712969

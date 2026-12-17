@@ -1,0 +1,38 @@
+PASS. Independent join at the center matches the 32 pairs from the two ends.
+14 (9, 9, 14, 14) (14, 7, 24)
+14 (14, 14, 9, 9) (24, 7, 14)
+19 (9, 14, 9, 19) (19, 7, 24)
+19 (9, 14, 19, 9) (19, 7, 24)
+19 (9, 19, 9, 14) (24, 7, 19)
+19 (9, 19, 14, 9) (24, 7, 19)
+19 (14, 9, 9, 19) (19, 7, 24)
+19 (14, 9, 19, 9) (19, 7, 24)
+19 (19, 9, 9, 14) (24, 7, 19)
+19 (19, 9, 14, 9) (24, 7, 19)
+PASS. All 32 pairs differ from a mirror at four positions. Checked m = 2,3,4,100.
+d 2 cap 24 after spacing filters 42308
+d 3 cap 24 after spacing filters 4543
+d 4 cap 24 after spacing filters 927
+d 5 cap 24 after spacing filters 222
+d 6 cap 24 after spacing filters 86
+d 7 cap 24 after spacing filters 31
+d 8 cap 24 after spacing filters 15
+d 9 cap 24 after spacing filters 7
+d 10 cap 24 after spacing filters 5
+d 11 cap 24 after spacing filters 3
+d 12 cap 24 after spacing filters 1
+PASS. Unique integer list through 24: [(2, 2, 7, 9, 9, 14, 14, 19, 24)]
+d 2 cap 32 after spacing filters 319902
+(2, 2, 7, 9, 9, 14, 14, 19, 24) [(4, 32)]
+(2, 2, 7, 9, 9, 14, 21, 26, 31) [(4, 48), (5, 16)]
+(2, 2, 7, 9, 14, 14, 19, 24, 29) [(4, 48), (5, 16)]
+(2, 2, 7, 10, 10, 15, 15, 20, 25) [(4, 32)]
+(2, 2, 7, 10, 15, 15, 20, 25, 30) [(4, 48), (5, 16)]
+(2, 2, 7, 11, 11, 18, 18, 25, 32) [(4, 32)]
+(2, 2, 9, 11, 11, 18, 18, 23, 30) [(4, 32)]
+(2, 2, 9, 11, 11, 18, 18, 25, 30) [(4, 32)]
+(2, 2, 9, 11, 11, 18, 20, 25, 32) [(4, 48), (5, 16)]
+(2, 2, 9, 11, 13, 18, 18, 25, 32) [(4, 64), (5, 64)]
+(2, 2, 12, 14, 14, 14, 19, 24, 29) [(2, 8), (3, 8), (4, 16)]
+(2, 2, 12, 15, 15, 15, 20, 25, 30) [(2, 8), (3, 8), (4, 16)]
+PASS. Minimum distances among twelve lists: Counter({4: 10, 2: 2})
