@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying Zenodo preprint. It has not been peer reviewed."
+type: software
+title: "When the Mirror Breaks — Proofs and Source"
+authors:
+  - family-names: Moniz
+    given-names: Michael S.
+    orcid: "https://orcid.org/0009-0002-7869-5183"
+    affiliation: "Solo Artificial Intelligence Laboratory (S.A.I.L.)"
+version: "1.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/mikesupo/when-the-mirror-breaks"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "When the Mirror Breaks"
+  authors:
+    - family-names: Moniz
+      given-names: Michael S.
+      orcid: "https://orcid.org/0009-0002-7869-5183"
+  version: "1.0"
+  year: 2026
+  doi: "10.5281/zenodo.25314572"
+  url: "https://doi.org/10.5281/zenodo.25314572"
+  notes: "Zenodo preprint. Not peer reviewed."

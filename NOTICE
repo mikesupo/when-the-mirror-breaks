@@ -1,0 +1,18 @@
+When the Mirror Breaks  |  Version 1.0  |  16 December 2026
+Copyright 2026 Michael S. Moniz
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+https://orcid.org/0009-0002-7869-5183
+https://doi.org/10.5281/zenodo.25314572
+
+Preprint. Not peer reviewed. Section 7 credits the AI-assisted work.
+
+The Lean and Python source files are licensed under the Apache License,
+Version 2.0. See LICENSE. The manuscript, PDF and other non-code research
+materials are licensed under Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International. See https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The original licenses and notices in prior/ are preserved. NearTie.lean
+comes from The Minimum Separating Length Is Eight, v1.0. Interlacing.lean
+and CommonMiddle.lean come from The last reversal with unary lengths,
+v1.0. MirrorBound.lean adapts four lemmas from NearTie.lean to construct
+mirror witnesses. See README.txt for details and links.
