@@ -1,0 +1,21 @@
+The Minimum Separating Length Is Eight  |  Version 1.0  |  16 December 2026
+Copyright 2026 Michael S. Moniz
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+https://orcid.org/0009-0002-7869-5183
+https://doi.org/10.5281/zenodo.25287820
+
+Preprint. Not peer reviewed. Section 9 credits the AI-assisted work.
+
+The Lean and Python files (.lean and .py), including identical copies
+in the proof ZIP, are offered under the Apache License, Version 2.0.
+See LICENSE. The manuscript, PDF and accompanying non-code research
+materials are offered under Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+These scopes apply by file type. The original terms of the included
+third-party notices and license texts are preserved. Interlacing.lean,
+CommonMiddle.lean and DoubledOrdering.lean are unchanged from Michael
+S. Moniz, The last reversal with unary lengths, v1.0. Its notices are
+in v1-notices/ inside the proof package.
+https://doi.org/10.5281/zenodo.25220878
